@@ -3,6 +3,8 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RoomController;
@@ -13,6 +15,18 @@ use App\Http\Controllers\AdminBookingController;
 use App\Http\Controllers\AdminScheduleController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\NotificationController;
+
+Route::get('/session-debug', function (\Illuminate\Http\Request $request) {
+    $request->session()->put('session_probe', 'RUKA_OK');
+
+    return response()->json([
+        'session_driver' => config('session.driver'),
+        'session_started' => $request->hasSession(),
+        'session_id' => $request->session()->getId(),
+        'session_value' => $request->session()->get('session_probe'),
+        'headers_sent' => headers_sent(),
+    ]);
+});
 
 Route::get('/', function () {
     return auth()->check()
