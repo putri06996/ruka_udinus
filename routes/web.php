@@ -18,19 +18,12 @@ use App\Http\Controllers\NotificationController;
 Route::get('/session-debug', function (\Illuminate\Http\Request $request) {
     $request->session()->put('session_probe', 'RUKA_OK');
 
-    $file = null;
-    $line = null;
-
-    $sent = headers_sent($file, $line);
-
     return response()->json([
         'session_driver' => config('session.driver'),
         'session_started' => $request->hasSession(),
         'session_id' => $request->session()->getId(),
         'session_value' => $request->session()->get('session_probe'),
-        'headers_sent' => $sent,
-        'headers_sent_file' => $file,
-        'headers_sent_line' => $line,
+        'headers_sent' => headers_sent(),
     ]);
 });
 
